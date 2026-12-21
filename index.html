@@ -576,12 +576,11 @@ document.body.classList.add('rips-enabled','adaptive-tint-enabled');
    sides 1 & 2 are sheet 1 (front/back), 3 & 4 sheet 2, and so on.
    Put your file path in imageSrc, e.g. imageSrc:'images/page-1.jpg'. Empty = placeholder icon.
    Add or remove entries freely — the book grows to fit (use an even number). */
-const CUSTOM_COVER_URL = null;
+const CUSTOM_COVER_URL = 'images/Nervous Nelly.jpg';
 const PAGES=[
- {icon:'tree',imageSrc:''},{icon:'sun',imageSrc:''},
- {icon:'cloud',imageSrc:''},{icon:'house',imageSrc:''},
- {icon:'flower',imageSrc:''},{icon:'fish',imageSrc:''},
- {icon:'star',imageSrc:''},{icon:'moon',imageSrc:''}
+ { imageSrc: 'images/Nelly-1_01.jpg' }, { imageSrc: 'images/Nelly-1_02.jpg' },
+  { imageSrc: 'images/Nelly-2_01.jpg' }, { imageSrc: 'images/Nelly-2_02.jpg' },
+  { imageSrc: 'images/Nelly-3_01.jpg' }, { imageSrc: 'images/Nelly-3_02.jpg' }
 ];
 const DEFAULT_COVER_PALETTE = {spine:'#432e1d',edge:'#523a24',dark:'#261910',accent:'#c9a45c'};
 const ICONS={
