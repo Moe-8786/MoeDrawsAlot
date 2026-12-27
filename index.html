@@ -421,8 +421,8 @@
 :root{--leather-fine:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a' color-interpolation-filters='sRGB' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.9 0 0 0 -.45 1.9 0 0 0 -.45 1.9 0 0 0 -.45 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3C/svg%3E");--leather-pebble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a' color-interpolation-filters='sRGB' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.26' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.7 0 0 0 -.35 1.7 0 0 0 -.35 1.7 0 0 0 -.35 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3C/svg%3E")}
 /* Leather texture: neutral-grey grain blended with "overlay" / "soft-light", so it adds relief but keeps the photo's colour and overall brightness */
 .cover-front-face{isolation:isolate;background-color:var(--binder-edge)!important;background-image:none!important;border:0!important;border-radius:3px 10px 10px 3px!important;box-shadow:0 26px 46px -14px rgba(0,0,0,.6)!important}
-.cover-front-face::before{content:"";position:absolute;inset:0;z-index:19;pointer-events:none;background-image:var(--leather-fine);background-size:260px 260px;mix-blend-mode:overlay;opacity:.35;border-radius:inherit}
-.cover-front-face::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background-image:var(--leather-pebble);background-size:420px 420px;mix-blend-mode:soft-light;opacity:.3;border-radius:inherit}
+.cover-front-face::before{content:"";position:absolute;inset:0;z-index:19;pointer-events:none;background-image:var(--leather-fine);background-size:260px 260px;mix-blend-mode:overlay;opacity:calc(.35*var(--tc,1));border-radius:inherit}
+.cover-front-face::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background-image:var(--leather-pebble);background-size:420px 420px;mix-blend-mode:soft-light;opacity:calc(.3*var(--tc,1));border-radius:inherit}
 .cover-image-full{filter:none}
 .cover-hinge-groove{background:linear-gradient(to right,rgba(0,0,0,.14),rgba(255,255,255,.1),rgba(0,0,0,.08))!important}
 .cover-hinge-groove{left:7%!important;width:5px!important}
@@ -434,13 +434,13 @@
 .book-ground-shadow{display:none!important}
 .cover-front-face{box-shadow:none!important}
 .board-r,.leather{box-shadow:none!important;background-image:none!important;isolation:isolate}
-.board-r::before,.cover-inside-face::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:var(--leather-fine);background-size:260px 260px;mix-blend-mode:overlay;opacity:.35;border-radius:inherit}
-.board-r::after,.cover-inside-face::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:var(--leather-pebble);background-size:420px 420px;mix-blend-mode:soft-light;opacity:.3;border-radius:inherit}
+.board-r::before,.cover-inside-face::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:var(--leather-fine);background-size:260px 260px;mix-blend-mode:overlay;opacity:calc(.35*var(--tc,1));border-radius:inherit}
+.board-r::after,.cover-inside-face::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:var(--leather-pebble);background-size:420px 420px;mix-blend-mode:soft-light;opacity:calc(.3*var(--tc,1));border-radius:inherit}
 .cover-inside-face{position:relative;isolation:isolate;box-shadow:none!important;background-image:none!important}
 .endpaper-sheet{padding:0!important;display:block!important;box-shadow:none!important;background:#eee0bd!important}
 .leaf-face,body.adaptive-tint-enabled .leaf-face{box-shadow:none!important;background-image:none!important;background-color:var(--page-tint,#ebdcb9)!important;isolation:isolate}
-.parchment-grain{background:var(--leather-fine)!important;background-size:260px 260px!important;mix-blend-mode:overlay!important;filter:none!important;opacity:.35!important;z-index:11!important}
-.leaf-face::after{content:"";position:absolute;inset:0;z-index:12;pointer-events:none;background-image:var(--leather-pebble);background-size:420px 420px;mix-blend-mode:soft-light;opacity:.3}
+.parchment-grain{background:var(--leather-fine)!important;background-size:260px 260px!important;mix-blend-mode:overlay!important;filter:none!important;opacity:calc(.35*var(--tp,1))!important;z-index:11!important}
+.leaf-face::after{content:"";position:absolute;inset:0;z-index:12;pointer-events:none;background-image:var(--leather-pebble);background-size:420px 420px;mix-blend-mode:soft-light;opacity:calc(.3*var(--tp,1))}
 .user-page-img{mix-blend-mode:normal!important;filter:none!important}
 .spine-gutter{opacity:.18}
 .front-shade{background:linear-gradient(to left,rgba(25,15,6,.12),rgba(25,15,6,.04) 40%,rgba(255,240,200,.05))!important}
@@ -457,6 +457,28 @@
 .thumb i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:22px}
 .hero.fs .thumbs{display:none}
 .text{white-space:pre-line}
+.subtabs{display:flex;justify-content:center;gap:6px;padding:22px 16px 6px}
+.subtabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:6px 16px;border-bottom:2px solid transparent;cursor:pointer}
+.subtabs button[aria-selected=true]{color:#000;border-bottom-color:#000}
+.aboutp{max-width:980px;margin:0 auto;padding:clamp(40px,7vw,90px) 24px}
+.about-top{display:flex;gap:clamp(24px,5vw,60px);align-items:center}
+.about-top img{width:min(42%,380px);height:auto;flex:none;display:block}
+.about-top .at{flex:1;font-size:1.15rem;color:var(--muted);white-space:pre-line;text-align:left}
+.about-top.no-img{justify-content:center}.about-top.no-img .at{text-align:center;max-width:620px;flex:none}
+.proc-h{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.05em;line-height:1;margin:clamp(50px,8vw,90px) 0 30px}
+.proc{list-style:none;margin:0;padding:0}
+.proc li{display:flex;gap:clamp(16px,3vw,32px);align-items:flex-start;position:relative;padding:0 0 clamp(28px,4vw,46px) 36px}
+.proc li::before{content:"";position:absolute;left:7px;top:14px;bottom:-6px;width:2px;background:#000}
+.proc li:last-child::before{display:none}
+.proc li::after{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:#000}
+.pimg{width:min(34%,300px);flex:none}
+.pimg img,.pimg .pp{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pimg img{display:block}
+.pp{display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.6rem}
+.ptxt h4{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.03em}
+.ptxt p{margin:0;color:var(--muted);white-space:pre-line}
+@media(max-width:700px){.about-top{flex-direction:column;text-align:center}.about-top img{width:min(100%,340px)}.about-top .at{text-align:center}.proc li{flex-direction:column}.pimg{width:100%}}
+#contact img{display:block;max-width:min(100%,320px);height:auto;margin:0 auto 24px}
 /* soft drop shadow */
 .book-ground-shadow{display:block!important;left:2%!important;right:2%!important;bottom:-2.5%!important;height:7%!important;background:radial-gradient(ellipse at center,rgba(0,0,0,.26),transparent 68%)!important;filter:blur(10px);opacity:1!important;border-radius:50%}
 .book-stage.is-closed .book-ground-shadow{left:26%!important;right:26%!important}
@@ -495,7 +517,7 @@ button{font:inherit;cursor:pointer}
 .tabs{position:sticky;top:0;z-index:50;display:flex;justify-content:center;gap:clamp(8px,4vw,40px);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:var(--bar);backdrop-filter:blur(10px)}
 .tabs button{border:0;background:none;color:var(--muted);font-weight:600;font-size:1rem;padding:6px 14px;border-radius:99px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
-.gi{cursor:zoom-in}
+.gi{cursor:pointer}
 .lbx{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:56px 64px}
 .lbx.on{display:flex}
 .lbx img{max-width:100%;max-height:100%;object-fit:contain}
@@ -507,8 +529,9 @@ button{font:inherit;cursor:pointer}
 .panel[hidden]{display:none}
 .text{max-width:620px;margin:0 auto;padding:clamp(60px,10vw,110px) 24px;text-align:center;font-size:1.15rem;color:var(--muted)}
 .text a{color:var(--ink);font-weight:700;font-size:1.4rem}
-.wall{columns:4 230px;column-gap:12px;max-width:1600px;margin:0 auto;padding:12px clamp(10px,2vw,24px) 60px}
-.gi{display:block;width:100%;margin:0 0 12px;break-inside:avoid;border-radius:0;overflow:hidden}
+.wall{display:flex;gap:12px;align-items:flex-start;max-width:1600px;margin:0 auto;padding:12px clamp(10px,2vw,24px) 60px}
+.wcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.gi{display:block;width:100%;margin:0;border-radius:0;overflow:hidden}
 .gi img{width:100%;display:block}
 .ph{display:grid;place-items:center;padding:20px;text-align:center;color:#fff;font-weight:800;font-size:1.3rem;letter-spacing:-.04em}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -595,8 +618,8 @@ button{font:inherit;cursor:pointer}
 </nav>
 
 <main>
- <div class="panel" id="portfolio"><div class="wall" id="wall"></div></div>
- <div class="panel text" id="about" hidden></div>
+ <div class="panel" id="portfolio"><div class="subtabs" id="subtabs"><button data-g="gallery" aria-selected="true">Illustrations</button><button data-g="covers" aria-selected="false">Covers</button></div><div class="wall" id="wall"></div></div>
+ <div class="panel aboutp" id="about" hidden></div>
  <div class="panel text" id="contact" hidden></div>
 </main>
 
@@ -609,7 +632,7 @@ const stage=$('stage'),bookStage=$('bookStage'),leavesContainer=$('leavesContain
 document.body.classList.add('rips-enabled','adaptive-tint-enabled');
 
 /* ---- YOUR SITE ----
-   Easiest: open the site with  ?edit  added to the address (or triple-click the logo) to use the built-in Editor:
+   Easiest: open the site with  ?edit  added to the address to use the built-in Editor:
    drag & drop images, reorder pages, edit text, then press "Download site". The block below is rewritten by the editor,
    but you can also change it by hand.
    size  : [8.5,8.5] square, [8.5,10] taller, or "auto" to match the cover image
@@ -617,9 +640,22 @@ document.body.classList.add('rips-enabled','adaptive-tint-enabled');
 /*DATA:START*/
 const SITE_DATA = {
  "logo": "MOE.",
+ "aboutImage": "",
+ "process": {
+  "title": "My process",
+  "stages": [
+   {"title": "Idea & research", "text": "Every book starts with a story. I gather references, read the text and find the feeling I want each page to have.", "image": ""},
+   {"title": "Sketches", "text": "Rough thumbnails and character studies to plan the composition, pacing and page turns.", "image": ""},
+   {"title": "Line & colour", "text": "I refine the drawings, build the colour palette and paint the final illustrations.", "image": ""},
+   {"title": "Final art", "text": "Finishing touches, texture and print-ready files delivered for layout.", "image": ""}
+  ]
+ },
+ "covers": [{"t": "Little World", "src": ""}, {"t": "Quiet Garden", "src": ""}, {"t": "Night Market", "src": ""}, {"t": "Paper Boats", "src": ""}, {"t": "Lantern Walk", "src": ""}, {"t": "Seed Keeper", "src": ""}],
+ 
  "about": "I’m Moe, a children’s book illustrator from Egypt, creating colorful characters, expressive scenes and imaginative worlds for young readers.",
  "contact": {
   "text": "Have a story in mind?",
+  "image": "",
   "email": "hello@example.com"
  },
  "books": [
@@ -630,11 +666,17 @@ const SITE_DATA = {
     8.5,
     8.5
    ],
-   "cover":  'images/Nelly-1_01.jpg',
+   "cover": "",
    "pages": [
-    { imageSrc: 'images/Nelly-1_01.jpg' }, { imageSrc: 'images/Nelly-1_02.jpg' },
-  { imageSrc: 'images/Nelly-2_01.jpg' }, { imageSrc: 'images/Nelly-2_02.jpg' },
-  { imageSrc: 'images/Nelly-3_01.jpg' }, { imageSrc: 'images/Nelly-3_02.jpg' }
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
    ],
    "palette": {
     "spine": "#432e1d",
@@ -650,16 +692,17 @@ const SITE_DATA = {
     8.5,
     10
    ],
-   "cover":  'ELF/
-Christmas elf green border.jpg',
+   "cover": "",
    "pages": [
-   {imageSrc:"ELF/1.jpg"},
-{imageSrc:"ELF/2.jpg"},
-{imageSrc:"ELF/3.jpg"},
-{imageSrc:"ELF/4.jpg"},
-{imageSrc:"ELF/5.jpg"},
-{imageSrc:"ELF/6.jpg"},
-{imageSrc:"ELF/7.jpg"}
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
    ],
    "palette": {
     "spine": "#5a2430",
@@ -667,8 +710,32 @@ Christmas elf green border.jpg',
     "dark": "#33141b",
     "accent": "#d6b46a"
    }
-
-  
+  },
+  {
+   "title": "Night\nMarket",
+   "subtitle": "Sketchbook",
+   "size": [
+    8.5,
+    8.5
+   ],
+   "cover": "",
+   "pages": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "palette": {
+    "spine": "#233349",
+    "edge": "#2d4260",
+    "dark": "#141d2b",
+    "accent": "#cfae6b"
+   }
   }
  ],
  "gallery": [
@@ -1077,6 +1144,7 @@ function renderThumbs(){
  }).join('');
  box.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(i!==currentBook)loadBook(i)});
 }
+function applyTexture(b){const t=(b&&b.texture)||{};stage.style.setProperty('--tc',(t.cover==null?100:t.cover)/100);stage.style.setProperty('--tp',(t.pages==null?100:t.pages)/100)}
 async function loadBook(i,keep){
  const token=++loadToken,wrap=$('bookWrap');
  currentBook=i;
@@ -1088,6 +1156,7 @@ async function loadBook(i,keep){
  const [a]=await Promise.all([getAspect(SITE_DATA.books[i]),sleep(keep?0:250)]);
  if(token!==loadToken)return;
  book=SITE_DATA.books[i];
+ applyTexture(book);
  stage.style.setProperty('--a',a);
  const t=document.querySelector(`.thumb[data-i="${i}"]`);if(t)t.style.setProperty('--ta',a);
  coverImageSrc=book.cover||null;
@@ -1106,25 +1175,48 @@ renderThumbs();
 loadBook(0);
 
 /* ================= SITE TEXT + GALLERY ================= */
+SITE_DATA.covers=SITE_DATA.covers||[];SITE_DATA.process=SITE_DATA.process||{title:'My process',stages:[]};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderText(){
  document.querySelector('.logo').textContent=SITE_DATA.logo||'MOE.';
- $('about').textContent=SITE_DATA.about||'';
+ const ai=SITE_DATA.aboutImage,P=SITE_DATA.process||{stages:[]};
+ const st=(P.stages||[]).map((x,k)=>`<li><div class="pimg">${x.image?`<img src="${esc(x.image)}" alt="">`:`<div class="pp" style="background:${cols[k%4]}">${k+1}</div>`}</div><div class="ptxt"><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></div></li>`).join('');
+ $('about').innerHTML=`<div class="about-top${ai?'':' no-img'}">${ai?`<img src="${esc(ai)}" alt="">`:''}<div class="at">${esc(SITE_DATA.about||'')}</div></div>`+(st?`<h3 class="proc-h">${esc(P.title||'My process')}</h3><ol class="proc">${st}</ol>`:'');
  const c=SITE_DATA.contact||{};
- $('contact').innerHTML=esc(c.text||'')+(c.email?`<br><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'');
+ $('contact').innerHTML=(c.image?`<img src="${esc(c.image)}" alt=""><br>`:'')+esc(c.text||'')+(c.email?`<br><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'');
 }
 const cols=["linear-gradient(135deg,#f4a2a9,#9076b5)","linear-gradient(135deg,#f7d18a,#e78c8d)","linear-gradient(135deg,#87c7bb,#7c76ad)","linear-gradient(135deg,#f4b78d,#c77da3)"];
 const ar=[4/3,3/4,1,4/5,3/2,1];
-const lbx=$('lbx');let items=[],li=0;
+const lbx=$('lbx');let items=[],li=0,wallEls=[];
+let galKey='gallery';
+function setGal(k){galKey=k;document.querySelectorAll('#subtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===k));renderGallery()}
+document.querySelectorAll('#subtabs button').forEach(b=>b.onclick=()=>setGal(b.dataset.g));
 function renderGallery(){
- $('wall').innerHTML=SITE_DATA.gallery.map((g,k)=>g.src?`<a class="gi"><img src="${esc(g.src)}" alt="${esc(g.t)}" loading="lazy"></a>`:`<div class="gi ph" style="background:${cols[k%4]};aspect-ratio:${ar[k%6]}">${esc(g.t)}</div>`).join('');
- items=[...document.querySelectorAll('#wall .gi')];
- items.forEach((el,k)=>el.onclick=()=>showLb(k));
+ wallEls=(SITE_DATA[galKey]||[]).map((g,k)=>{
+  const el=document.createElement(g.src?'a':'div');el.className='gi'+(g.src?'':' ph');
+  if(g.src){const im=new Image();im.alt=g.t;im.loading='lazy';im.decoding='async';im.src=g.thumb||g.src;el.appendChild(im);el._full=g.src;if(g.r){el._r=g.r;el.style.aspectRatio=String(1/g.r)}}
+  else{el.style.background=cols[k%4];el.style.aspectRatio=ar[k%6];el.textContent=g.t;el._r=1/ar[k%6]}
+  el.onclick=()=>showLb(k);return el});
+ items=wallEls;
+ layoutWall();
+ const imgs=wallEls.filter(e=>!e._r).map(e=>e.querySelector('img')).filter(Boolean);
+ Promise.race([Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,3000))]).then(layoutWall);
 }
+/* Fills the columns left-to-right: each image goes into the shortest column, so image 1, 2, 3 sit side by side */
+function layoutWall(){
+ const wall=$('wall'),w=wall.clientWidth;if(!w)return;
+ const n=w<520?2:Math.max(1,Math.min(4,Math.floor(w/230))),gap=12,cw=(w-gap*(n-1))/n;
+ wall.textContent='';
+ const C=Array.from({length:n},()=>{const c=document.createElement('div');c.className='wcol';wall.appendChild(c);return{c,h:0}});
+ wallEls.forEach(el=>{
+  const im=el.querySelector('img'),r=el._r||(im&&im.naturalWidth?im.naturalHeight/im.naturalWidth:1);
+  const col=C.reduce((a,b)=>b.h<a.h?b:a);col.c.appendChild(el);col.h+=r*cw+gap});
+}
+let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(layoutWall,120)});
 function showLb(k){
  if(!items.length)return;
  li=(k+items.length)%items.length;const el=items[li],im=el.querySelector('img');
- $('lbc').innerHTML=im?`<img src="${im.src}" alt="${esc(im.alt)}">`:`<div class="gi ph" style="${el.getAttribute('style')}">${el.textContent}</div>`;
+ $('lbc').innerHTML=im?`<img src="${el._full||im.src}" alt="${esc(im.alt)}">`:`<div class="gi ph" style="${el.getAttribute('style')}">${el.textContent}</div>`;
  lbx.classList.add('on');document.body.style.overflow='hidden';
 }
 function hideLb(){lbx.classList.remove('on');document.body.style.overflow=''}
@@ -1136,16 +1228,17 @@ document.addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.p);
+ if(b.dataset.p==='portfolio')layoutWall();
  const top=document.getElementById('tabs').offsetTop;if(scrollY<top)scrollTo({top,behavior:'smooth'});
 });
 renderText();renderGallery();
 
 /* ================= EDITOR =================
-   Open it with  yoursite.com/?edit  (or triple-click the logo). Visitors never see it.
+   Open it with  yoursite.com/?edit . Visitors never see it.
    Nothing is saved to a server: you edit, press "Download site", and upload the files to GitHub. */
 (function(){
 const D=SITE_DATA;
-let tab='books',sel=0,panel=null,saveT=0,bookT=0,dirty=false,draft=null,dbOK=true,pendingSrc=false;
+let gk='gallery',tab='books',sel=0,panel=null,saveT=0,bookT=0,dirty=false,draft=null,dbOK=true,pendingSrc=false;
 const $$=s=>panel.querySelector(s);
 /* ---------- tiny helpers ---------- */
 const slug=t=>((t||'book').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))||'book';
@@ -1154,11 +1247,12 @@ const hexShade=(hex,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(pa
 const imgFiles=fl=>[...fl].filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
 const status=(m,html)=>{const f=$$('#edFoot');if(f)html?f.innerHTML=m:f.textContent=m};
 function pick(multi){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!!multi;i.onchange=()=>res(imgFiles(i.files));i.click()})}
-function fileToURL(file,max=2200){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
- im.onload=()=>{const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.9))};
- im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bad image'))};im.src=u})}
-async function toItems(files){const out=[];for(let i=0;i<files.length;i++){status(`Processing image ${i+1} of ${files.length}…`);try{out.push({url:await fileToURL(files[i]),name:files[i].name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')})}catch(e){}}status('');return out}
+const WEBP=(()=>{try{const c=document.createElement('canvas');c.width=c.height=1;return c.toDataURL('image/webp').startsWith('data:image/webp')}catch(e){return false}})();
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bad image'))};im.src=u})}
+function enc(im,max,q){const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*sc));c.height=Math.max(1,Math.round(im.naturalHeight*sc));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL(WEBP?'image/webp':'image/jpeg',q)}
+/* max = longest side in px for the saved picture, thumbMax = size of the small version (gallery grid / book thumbnail) */
+async function toItems(files,max=1600,thumbMax=0){const out=[];for(let i=0;i<files.length;i++){status(`Optimising image ${i+1} of ${files.length}…`);try{const im=await loadImg(files[i]);out.push({url:enc(im,max,.82),thumb:thumbMax?enc(im,thumbMax,.78):'',r:+(im.naturalHeight/im.naturalWidth).toFixed(4),name:files[i].name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')})}catch(e){}}status('');return out}
 /* ---------- draft storage (IndexedDB) ---------- */
 const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('moe-editor',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async get(k){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
@@ -1196,6 +1290,10 @@ const CSS=`.ed{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);back
 .ed-slot .x{position:absolute;right:3px;top:3px;width:20px;height:20px;padding:0;line-height:1;border-radius:99px;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:11px;z-index:2}
 .ed-slot svg{fill:none;stroke:#aaa;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;width:55%}
 .ed-slot .t{font-size:10px;padding:4px;text-align:center;color:#555;word-break:break-word}
+.ed input[type=range]{width:100%;accent-color:#000}.ed output{font-weight:400;color:#555;margin-left:6px}
+.ed-stage{border:1px solid #ddd;border-radius:10px;padding:10px;margin:10px 0}.ed-stage textarea,.ed-stage input[type=text]{margin-top:6px}
+.ed-drop.sm{padding:8px;font-size:12px}.ed-drop.sm img{max-height:90px}
+.ed .seg{display:flex;gap:6px;margin-bottom:10px}.ed .seg button{flex:1}.ed .seg button.on{background:#000;color:#fff;border-color:#000}
 .ed-note{font-size:12px;color:#b04040;margin:4px 0}.ed-banner{background:#fff6d6;border:1px solid #e6d27a;border-radius:8px;padding:10px;margin-bottom:12px;font-size:12px}`;
 function build(){
  const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
@@ -1220,12 +1318,15 @@ function renderPanel(){
 }
 const slotHTML=(p,k)=>`<div class="ed-slot" draggable="true" data-k="${k}" title="Page ${k+1}"><span class="n">${k+1}</span>${p?`<img src="${esc(p)}" draggable="false" alt="">`:ICONS[ICON_KEYS[k%ICON_KEYS.length]]}<button class="x" data-rm="${k}" title="Remove this page">✕</button></div>`;
 function booksHTML(){
- const b=D.books[sel],size=Array.isArray(b.size)?(b.size[1]>9?'tall':'sq'):'auto',pal=b.palette||DEFAULT_COVER_PALETTE;
+ const b=D.books[sel],size=Array.isArray(b.size)?(b.size[1]>9?'tall':'sq'):'auto',pal=b.palette||DEFAULT_COVER_PALETTE,tx=b.texture||{},tc=tx.cover==null?100:tx.cover,tp=tx.pages==null?100:tx.pages;
  return `<div class="ed-row"><select id="edSel">${D.books.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>${i+1}. ${esc((x.title||'Untitled').replace(/\n/g,' '))}</option>`).join('')}</select></div>
  <div class="ed-row"><button data-a="add">+ New book</button><button data-a="dup">Duplicate</button><button data-a="left" title="Move earlier">◀</button><button data-a="right" title="Move later">▶</button><button data-a="del">Delete</button></div>
  <label>Title <span style="font-weight:400;color:#777">(Enter = new line)</span></label><textarea id="edTitle" rows="2">${esc(b.title)}</textarea>
  <label>Subtitle</label><input type="text" id="edSub" value="${esc(b.subtitle)}">
  <label>Book size</label><select id="edSize"><option value="sq" ${size==='sq'?'selected':''}>Square — 8.5 × 8.5</option><option value="tall" ${size==='tall'?'selected':''}>Taller — 8.5 × 10</option><option value="auto" ${size==='auto'?'selected':''}>Match my cover image</option></select>
+ <div class="ed-h">Leather texture <small>0 = none · 100 = default</small></div>
+ <label>Cover &amp; binding <output id="edTcV">${tc}%</output></label><input type="range" id="edTc" min="0" max="200" step="5" value="${tc}">
+ <label>Inside pages <output id="edTpV">${tp}%</output></label><input type="range" id="edTp" min="0" max="200" step="5" value="${tp}">
  <div class="ed-h">Cover</div><div class="ed-drop" id="edCover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:'Drop the cover image here, or click'}</div>
  <div class="ed-row" style="margin-top:6px">${b.cover?'<button data-a="rmcover">Remove cover</button>':''}</div>
  ${b.cover?'<div style="font-size:12px;color:#666">The binding colours are picked from your cover automatically.</div>':`<div class="ed-row"><div><label>Leather</label><input type="color" id="edEdge" value="${pal.edge}"></div><div><label>Gold</label><input type="color" id="edAcc" value="${pal.accent}"></div></div>`}
@@ -1236,17 +1337,30 @@ function booksHTML(){
  <div class="ed-row" style="margin-top:6px"><button data-a="blank">+ Blank page</button></div>`;
 }
 function galleryHTML(){
- return `<div class="ed-drop" id="edGAdd">Drop images here to add them to the gallery (several at once), or click</div>
+ return `<div class="seg"><button data-a="gk-gallery" class="${gk==='gallery'?'on':''}">Illustrations</button><button data-a="gk-covers" class="${gk==='covers'?'on':''}">Covers</button></div>
+ <div class="ed-drop" id="edGAdd">Drop images here to add them to <b>${gk==='gallery'?'Illustrations':'Covers'}</b> (several at once), or click</div>
  <div class="ed-row" style="margin-top:6px"><button data-a="gclean">Remove placeholder tiles</button></div>
- <div class="ed-h">${D.gallery.length} images <small>drag to reorder · click one to replace it</small></div>
- <div class="ed-grid" id="edGal">${D.gallery.map((g,k)=>`<div class="ed-slot" draggable="true" data-k="${k}" title="${esc(g.t)}"><span class="n">${k+1}</span>${g.src?`<img src="${esc(g.src)}" draggable="false" alt="">`:`<span class="t">${esc(g.t)}</span>`}<button class="x" data-rm="${k}" title="Remove">✕</button></div>`).join('')}</div>`;
+ <div class="ed-h">${D[gk].length} images <small>drag to reorder · click one to replace it</small></div>
+ <div class="ed-grid" id="edGal">${D[gk].map((g,k)=>`<div class="ed-slot" draggable="true" data-k="${k}" title="${esc(g.t)}"><span class="n">${k+1}</span>${g.src?`<img src="${esc(g.src)}" draggable="false" alt="">`:`<span class="t">${esc(g.t)}</span>`}<button class="x" data-rm="${k}" title="Remove">✕</button></div>`).join('')}</div>`;
 }
 function textHTML(){
- const c=D.contact||{};
+ const c=D.contact||{},P=D.process=D.process||{title:'My process',stages:[]};
+ const zone=(id,src,rm)=>`<div class="ed-drop" id="${id}">${src?`<img src="${esc(src)}" alt="">`:'Drop a photo here, or click'}</div>${src?`<div class="ed-row" style="margin-top:6px"><button data-a="${rm}">Remove photo</button></div>`:''}`;
+ const stage=(x,k)=>`<div class="ed-stage"><div class="ed-row" style="justify-content:space-between;margin:0"><b>Stage ${k+1}</b><span><button data-sm="${k}" data-d="-1" title="Move up">↑</button> <button data-sm="${k}" data-d="1" title="Move down">↓</button> <button data-sx="${k}" title="Remove stage">✕</button></span></div>
+  <div class="ed-drop sm" data-simg="${k}" style="margin-top:8px">${x.image?`<img src="${esc(x.image)}" alt="">`:'Drop the stage image here, or click'}</div>
+  <input type="text" data-st="${k}" value="${esc(x.title)}" placeholder="Stage title"><textarea data-sd="${k}" rows="3" placeholder="What happens in this stage">${esc(x.text)}</textarea></div>`;
  return `<label>Logo (top-left)</label><input type="text" id="edLogo" value="${esc(D.logo)}">
- <label>About me</label><textarea id="edAbout" rows="7">${esc(D.about)}</textarea>
- <label>Contact message</label><textarea id="edCText" rows="3">${esc(c.text)}</textarea>
- <label>Contact email</label><input type="text" id="edMail" value="${esc(c.email)}">`;
+ <div class="ed-h">About me</div>
+ <label>Photo <span style="font-weight:400;color:#777">(shown beside the text)</span></label>${zone('edAImg',D.aboutImage,'rmabout')}
+ <label>Text</label><textarea id="edAbout" rows="6">${esc(D.about)}</textarea>
+ <div class="ed-h">My process <small>shown below the About text</small></div>
+ <label>Heading</label><input type="text" id="edPTitle" value="${esc(P.title)}">
+ ${(P.stages||[]).map(stage).join('')}
+ <button data-a="addstage">+ Add stage</button>
+ <div class="ed-h">Contact</div>
+ <label>Photo <span style="font-weight:400;color:#777">(optional)</span></label>${zone('edCImg',c.image,'rmcontact')}
+ <label>Message</label><textarea id="edCText" rows="3">${esc(c.text)}</textarea>
+ <label>Email</label><input type="text" id="edMail" value="${esc(c.email)}">`;
 }
 /* ---------- wiring ---------- */
 function dropZone(el,onFiles,multi){
@@ -1276,22 +1390,34 @@ function bind(){
   $$('#edSel').onchange=e=>{sel=+e.target.value;loadBook(sel);renderPanel()};
   $$('#edTitle').oninput=e=>{b.title=e.target.value;changed(false)};
   $$('#edSub').oninput=e=>{b.subtitle=e.target.value;changed(false)};
+  const texIn=(id,vid,key)=>{$$(id).oninput=e=>{b.texture=b.texture||{};b.texture[key]=+e.target.value;$$(vid).textContent=e.target.value+'%';saveSoon();if(currentBook===sel)applyTexture(b)}};
+  texIn('#edTc','#edTcV','cover');texIn('#edTp','#edTpV','pages');
   $$('#edSize').onchange=e=>{b.size=e.target.value==='sq'?[8.5,8.5]:e.target.value==='tall'?[8.5,10]:'auto';changed(false)};
-  dropZone($$('#edCover'),async f=>{const it=await toItems(f);if(it[0]){b.cover=it[0].url;changed(true)}},false);
+  dropZone($$('#edCover'),async f=>{const it=await toItems(f,1600,220);if(it[0]){b.cover=it[0].url;b.thumb=it[0].thumb;changed(true)}},false);
   const setPal=()=>{const e=$$('#edEdge').value;b.palette={spine:hexShade(e,.85),edge:e,dark:hexShade(e,.5),accent:$$('#edAcc').value};changed(false)};
   if($$('#edEdge')){$$('#edEdge').oninput=setPal;$$('#edAcc').oninput=setPal}
   sortable($$('#edPages'),()=>b.pages,async(k,f,single)=>{const it=await toItems(single?f.slice(0,1):f);if(!it.length)return;b.pages[k]=it[0].url;b.pages.splice(k+1,0,...it.slice(1).map(x=>x.url));changed(true)});
   dropZone($$('#edAdd'),async f=>{const it=await toItems(f);b.pages.push(...it.map(x=>x.url));changed(true)},true);
  }
  if(tab==='gallery'){
-  dropZone($$('#edGAdd'),async f=>{const it=await toItems(f);D.gallery.push(...it.map(x=>({t:x.name,src:x.url})));saveSoon();renderGallery();renderPanel()},true);
-  const G=()=>D.gallery,upd=()=>{saveSoon();renderGallery();renderPanel()};
+  dropZone($$('#edGAdd'),async f=>{const it=await toItems(f,2000,700);D[gk].push(...it.map(x=>({t:x.name,src:x.url,thumb:x.thumb,r:x.r})));saveSoon();renderGallery();renderPanel()},true);
+  const G=()=>D[gk],upd=()=>{saveSoon();renderGallery();renderPanel()};
   const box=$$('#edGal');
-  sortable(box,G,async(k,f,single)=>{const it=await toItems(single?f.slice(0,1):f);if(!it.length)return;D.gallery[k]={t:it[0].name,src:it[0].url};D.gallery.splice(k+1,0,...it.slice(1).map(x=>({t:x.name,src:x.url})));upd()},upd,0);
+  sortable(box,G,async(k,f,single)=>{const it=await toItems(single?f.slice(0,1):f,2000,700);if(!it.length)return;D[gk][k]={t:it[0].name,src:it[0].url,thumb:it[0].thumb,r:it[0].r};D[gk].splice(k+1,0,...it.slice(1).map(x=>({t:x.name,src:x.url,thumb:x.thumb,r:x.r})));upd()},upd,0);
  }
  if(tab==='text'){
   const c=D.contact=D.contact||{};
   const on=(id,fn)=>$$(id).oninput=e=>{fn(e.target.value);saveSoon();renderText()};
+  const showTab=p=>{const b=document.querySelector(`#tabs button[data-p="${p}"]`);if(b)b.click()};
+  dropZone($$('#edAImg'),async f=>{const it=await toItems(f,1000);if(it[0]){D.aboutImage=it[0].url;saveSoon();renderText();renderPanel();showTab('about')}},false);
+  dropZone($$('#edCImg'),async f=>{const it=await toItems(f,900);if(it[0]){c.image=it[0].url;saveSoon();renderText();renderPanel();showTab('contact')}},false);
+  const P=D.process=D.process||{title:'My process',stages:[]};
+  on('#edPTitle',v=>P.title=v);
+  body.querySelectorAll('[data-st]').forEach(i=>i.oninput=e=>{P.stages[+i.dataset.st].title=e.target.value;saveSoon();renderText()});
+  body.querySelectorAll('[data-sd]').forEach(i=>i.oninput=e=>{P.stages[+i.dataset.sd].text=e.target.value;saveSoon();renderText()});
+  body.querySelectorAll('[data-simg]').forEach(z=>dropZone(z,async f=>{const it=await toItems(f,900);if(it[0]){P.stages[+z.dataset.simg].image=it[0].url;saveSoon();renderText();renderPanel();showTab('about')}},false));
+  body.querySelectorAll('[data-sx]').forEach(x=>x.onclick=()=>{P.stages.splice(+x.dataset.sx,1);saveSoon();renderText();renderPanel()});
+  body.querySelectorAll('[data-sm]').forEach(x=>x.onclick=()=>{const k=+x.dataset.sm,j=k+(+x.dataset.d);if(j<0||j>=P.stages.length)return;[P.stages[k],P.stages[j]]=[P.stages[j],P.stages[k]];saveSoon();renderText();renderPanel()});
   on('#edLogo',v=>D.logo=v);on('#edAbout',v=>D.about=v);on('#edCText',v=>c.text=v);on('#edMail',v=>c.email=v);
  }
 }
@@ -1302,10 +1428,14 @@ function action(a){
  else if(a==='dup'){const c=JSON.parse(JSON.stringify(b));c.title=(c.title||'')+' copy';D.books.splice(sel+1,0,c);sel++;saveSoon();fullRefresh();renderPanel()}
  else if(a==='del'){if(D.books.length<2){status('You need at least one book.');return}if(!confirm('Delete this book?'))return;D.books.splice(sel,1);sel=Math.max(0,sel-1);saveSoon();fullRefresh();renderPanel()}
  else if(a==='left'||a==='right'){const j=a==='left'?sel-1:sel+1;if(j<0||j>=D.books.length)return;[D.books[sel],D.books[j]]=[D.books[j],D.books[sel]];sel=j;saveSoon();fullRefresh();renderPanel()}
- else if(a==='rmcover'){b.cover='';changed(true)}
+ else if(a==='rmcover'){b.cover='';b.thumb='';changed(true)}
  else if(a==='blank'){b.pages.push('');changed(true)}
- else if(a==='gclean'){D.gallery=D.gallery.filter(g=>g.src);saveSoon();renderGallery();renderPanel()}
- else if(a==='restore'){D.books=draft.data.books;D.gallery=draft.data.gallery;D.logo=draft.data.logo;D.about=draft.data.about;D.contact=draft.data.contact;draft=null;sel=0;fullRefresh();renderPanel();status('Draft restored.')}
+ else if(a==='rmabout'){D.aboutImage='';saveSoon();renderText();renderPanel()}
+ else if(a==='rmcontact'){D.contact.image='';saveSoon();renderText();renderPanel()}
+ else if(a==='gk-gallery'||a==='gk-covers'){gk=a.slice(3);setGal(gk);const pb=document.querySelector('#tabs button[data-p="portfolio"]');if(pb)pb.click();renderPanel()}
+ else if(a==='addstage'){(D.process.stages=D.process.stages||[]).push({title:'New stage',text:'',image:''});saveSoon();renderText();renderPanel()}
+ else if(a==='gclean'){D[gk]=D[gk].filter(g=>g.src);saveSoon();renderGallery();renderPanel()}
+ else if(a==='restore'){['books','gallery','covers','logo','about','aboutImage','contact','process'].forEach(k=>{if(draft.data[k]!==undefined)D[k]=draft.data[k]});D.covers=D.covers||[];draft=null;sel=0;fullRefresh();renderPanel();status('Draft restored.')}
  else if(a==='discard'){draft=null;DB.del('draft').catch(()=>{});renderPanel()}
 }
 /* ---------- download (zip of index.html + images) ---------- */
@@ -1336,19 +1466,19 @@ async function download(src){
  }
  status('Building your download…');
  const files=[],seen=new Map(),out=JSON.parse(JSON.stringify(D));
- const ref=(u,folder,kind)=>{if(!u||!u.startsWith('data:'))return u||'';if(seen.has(u))return seen.get(u);const n=`images/${folder}/${kind}-${fnv(u)}.jpg`;seen.set(u,n);files.push({name:n,data:toBytes(u)});return n};
+ const ref=(u,folder,kind)=>{if(!u||!u.startsWith('data:'))return u||'';if(seen.has(u))return seen.get(u);const n=`images/${folder}/${kind}-${fnv(u)}.${u.startsWith('data:image/webp')?'webp':'jpg'}`;seen.set(u,n);files.push({name:n,data:toBytes(u)});return n};
  out.books.forEach(b=>{const f=slug(b.title);b.cover=ref(b.cover,f,'cover');if(b.thumb)b.thumb=ref(b.thumb,f,'thumb');b.pages=b.pages.map(p=>ref(p,f,'page'))});
- out.gallery.forEach(g=>{g.src=ref(g.src,'gallery','img')});
+ out.gallery.forEach(g=>{g.src=ref(g.src,'gallery','img');g.thumb=ref(g.thumb,'gallery','thumb')});
+ (out.covers||[]).forEach(g=>{g.src=ref(g.src,'covers','img');g.thumb=ref(g.thumb,'covers','thumb')});((out.process&&out.process.stages)||[]).forEach(x=>{x.image=ref(x.image,'process','stage')});
+ out.aboutImage=ref(out.aboutImage,'site','about');if(out.contact)out.contact.image=ref(out.contact.image,'site','contact');
  const block='/*DATA:START*/\nconst SITE_DATA = '+JSON.stringify(out,null,1).replace(/</g,'\\u003c')+';\n/*DATA:END*/';
  const html=src.replace(/\/\*DATA:START\*\/[\s\S]*?\/\*DATA:END\*\//,()=>block);
  files.unshift({name:'index.html',data:new TextEncoder().encode(html)});
  const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(files));a.download='moe-site.zip';document.body.appendChild(a);a.click();a.remove();
  dirty=false;
- status(`Downloaded moe-site.zip (${files.length-1} images). Unzip it and upload index.html + the images folder to GitHub.`);
+ const mb=(files.reduce((t,x)=>t+x.data.length,0)/1048576).toFixed(1);status(`Downloaded moe-site.zip: ${files.length-1} images, ${mb} MB in total. Unzip it and upload index.html + the images folder to GitHub.`);
 }
 /* ---------- open / close ---------- */
-let clicks=[];
-document.querySelector('.logo').addEventListener('click',e=>{const n=Date.now();clicks=clicks.filter(t=>n-t<900);clicks.push(n);if(clicks.length>=3){e.preventDefault();clicks=[];toggle()}});
 if(new URLSearchParams(location.search).has('edit'))toggle(true);
 })();
 
