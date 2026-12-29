@@ -458,13 +458,20 @@
 .hero.fs .thumbs{display:none}
 .text{white-space:pre-line}
 .logo img{height:var(--lh,28px);width:auto;display:block}
-.tab-ig{position:absolute;right:16px;top:50%;margin-top:calc(env(safe-area-inset-top,0px) / 2);transform:translateY(-50%);color:#000;display:flex;align-items:center}
+.tab-ig{color:#000;display:flex;align-items:center;padding:6px 8px;order:99}
+.tabs button{white-space:nowrap}
+@media(max-width:480px){nav.tabs{gap:2px;padding-left:8px;padding-right:8px}nav.tabs button{padding:6px 11px;font-size:.95rem}}
+@media(max-width:380px){nav.tabs{gap:0;padding-left:4px;padding-right:4px}nav.tabs button{padding:6px 6px;font-size:.82rem}nav .tab-ig{padding:6px 4px}}
+@media(max-width:340px){nav.tabs button{padding:6px 3px;font-size:.76rem}}
 .tab-ig svg,.btn-ig svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .text .btn-ig{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 20px;border-radius:99px;background:#000;color:#fff;font-size:1rem;font-weight:600;text-decoration:none}
 .text .btn-ig svg{width:20px;height:20px}
-.subtabs{display:flex;justify-content:center;gap:6px;padding:22px 16px 6px}
-.subtabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:6px 16px;border-bottom:2px solid transparent;cursor:pointer}
-.subtabs button[aria-selected=true]{color:#000;border-bottom-color:#000}
+.subtabs{display:flex;justify-content:center;gap:10px;padding:26px 16px 8px}
+.subtabs button{border:2px solid #000;background:#fff;color:#000;font:inherit;font-weight:700;font-size:1.05rem;padding:10px 28px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.subtabs button:hover{background:#f1f1f1}
+.subtabs button[aria-selected=true]{background:#000;color:#fff}
+.gal-note{text-align:center;color:var(--muted);font-weight:600;letter-spacing:.06em;margin:18px 16px 6px}
+@media(max-width:700px){.subtabs{padding:20px 16px 4px}.subtabs button{flex:1;padding:10px 12px}}
 .aboutp{max-width:980px;margin:0 auto;padding:clamp(40px,7vw,90px) 24px}
 .about-top{display:flex;gap:clamp(24px,5vw,60px);align-items:center}
 .about-top img{width:min(42%,380px);height:auto;flex:none;display:block}
@@ -488,7 +495,7 @@
 .book-ground-shadow{display:block!important;left:2%!important;right:2%!important;bottom:-2.5%!important;height:7%!important;background:radial-gradient(ellipse at center,rgba(0,0,0,.26),transparent 68%)!important;filter:blur(10px);opacity:1!important;border-radius:50%}
 .book-stage.is-closed .book-ground-shadow{left:26%!important;right:26%!important}
 .cover-front-face,.board-r{box-shadow:0 14px 26px -12px rgba(0,0,0,.3)!important}
-@media(max-width:700px){#stage.hero{--pt:150px}.thumbs{top:calc(68px + env(safe-area-inset-top,0px));max-width:calc(100% - 20px)}.thumb{height:50px}.logo img{max-height:36px}.tab-ig{display:none!important}}
+@media(max-width:700px){#stage.hero{--pt:150px}.thumbs{top:calc(68px + env(safe-area-inset-top,0px));max-width:calc(100% - 20px)}.thumb{height:50px}.logo img{max-height:36px}}
 
 .paper-stack-left,.paper-stack-right{display:none!important}
 .book-stage.is-closed .paper-stack-right{opacity:0}
@@ -624,7 +631,7 @@ button{font:inherit;cursor:pointer}
 </nav>
 
 <main>
- <div class="panel" id="portfolio"><div class="subtabs" id="subtabs"><button data-g="gallery" aria-selected="true">Illustrations</button><button data-g="covers" aria-selected="false">Covers</button></div><div class="wall" id="wall"></div></div>
+ <div class="panel" id="portfolio"><div class="subtabs" id="subtabs"><button data-g="gallery" aria-selected="true">Illustrations</button><button data-g="covers" aria-selected="false">Covers</button></div><div class="gal-note" id="galNote"></div><div class="wall" id="wall"></div></div>
  <div class="panel aboutp" id="about" hidden></div>
  <div class="panel text" id="contact" hidden></div>
 </main>
@@ -645,129 +652,81 @@ document.body.classList.add('rips-enabled','adaptive-tint-enabled');
    pages : page 1 = inside the front cover, 2 = first right-hand page, 3 = back of that sheet, and so on (odd number is best) */
 /*DATA:START*/
 const SITE_DATA = {
- "logo": "MoeDrawsAlot",
- "aboutImage": "images/site/about-1l919c.webp",
+ "logo": "MOE.",
+ "aboutImage": "",
  "logoImage": "",
  "logoMode": "text",
- "logoHeight": 80,
- "instagram": "https://www.instagram.com/moedrawsalot/",
+ "logoHeight": 28,
+ "instagram": "",
+ "notes": {"gallery": "", "covers": "#TheImaginedBookCover2026"},
  "process": {
   "title": "My process",
   "stages": [
-   {
-    "title": "Idea & research",
-    "text": "Every book starts with a story. I gather references, read the text and find the feeling I want each page to have.",
-    "image": "images/process/stage-731qdd.webp"
-   },
-   {
-    "title": "Sketches",
-    "text": "Rough thumbnails and character studies to plan the composition, pacing and page turns.",
-    "image": "images/process/stage-12vc26u.webp"
-   },
-   {
-    "title": "Line & colour",
-    "text": "I refine the drawings, build the colour palette and paint the final illustrations.",
-    "image": "images/process/stage-kyrt7v.webp"
-   },
-   {
-    "title": "Final art",
-    "text": "Finishing touches, texture and print-ready files delivered for layout.",
-    "image": "images/process/stage-1e0enso.webp"
-   }
+   {"title": "Idea & research", "text": "Every book starts with a story. I gather references, read the text and find the feeling I want each page to have.", "image": ""},
+   {"title": "Sketches", "text": "Rough thumbnails and character studies to plan the composition, pacing and page turns.", "image": ""},
+   {"title": "Line & colour", "text": "I refine the drawings, build the colour palette and paint the final illustrations.", "image": ""},
+   {"title": "Final art", "text": "Finishing touches, texture and print-ready files delivered for layout.", "image": ""}
   ]
  },
- "covers": [
-  {
-   "t": "Three eggs cover",
-   "src": "images/covers/img-ntk7tt.webp",
-   "thumb": "images/covers/thumb-1a4l0dz.webp",
-   "r": 1.25
-  },
-  {
-   "t": "Imagined book zover",
-   "src": "images/covers/img-1i1l04e.webp",
-   "thumb": "images/covers/thumb-1y95k5k.webp",
-   "r": 1.25
-  },
-  {
-   "t": "New Shoes",
-   "src": "images/covers/img-9gl57o.webp",
-   "thumb": "images/covers/thumb-o7fqbv.webp",
-   "r": 1.25
-  },
-  {
-   "t": "Ted",
-   "src": "images/covers/img-dyf4op.webp",
-   "thumb": "images/covers/thumb-beoube.webp",
-   "r": 1.25
-  },
-  {
-   "t": "Grub final",
-   "src": "images/gallery/img-8f9xl3.webp",
-   "thumb": "images/gallery/thumb-xro1az.webp",
-   "r": 1.25
-  },
-  {
-   "t": "Nervous Nelly",
-   "src": "images/covers/img-yadnm7.webp",
-   "thumb": "images/covers/thumb-1ksaeie.webp",
-   "r": 1
-  }
- ],
+ "covers": [{"t": "Little World", "src": ""}, {"t": "Quiet Garden", "src": ""}, {"t": "Night Market", "src": ""}, {"t": "Paper Boats", "src": ""}, {"t": "Lantern Walk", "src": ""}, {"t": "Seed Keeper", "src": ""}],
+ 
  "about": "I’m Moe, a children’s book illustrator from Egypt, creating colorful characters, expressive scenes and imaginative worlds for young readers.",
  "contact": {
   "text": "Have a story in mind?",
   "image": "",
-  "email": "moemail.8786@gmail.com"
+  "email": "hello@example.com"
  },
  "books": [
   {
-   "title": "The Quiet\nGarden",
-   "subtitle": "A picture book",
-   "size": "auto",
-   "cover": "images/the-quiet-garden/cover-10yvxsf.webp",
-   "pages": [
-    "images/the-quiet-garden/page-lsr9es.webp",
-    "images/the-quiet-garden/page-1rjvkf1.webp",
-    "images/the-quiet-garden/page-v9siuy.webp",
-    "images/the-quiet-garden/page-wozy4v.webp",
-    "images/the-quiet-garden/page-d35fke.webp",
-    "images/the-quiet-garden/page-1n55izm.webp",
-    "images/the-quiet-garden/page-we9vwe.webp",
-    "images/the-quiet-garden/page-1xx6nl0.webp"
-   ],
-   "palette": {
-    "spine": "#5a2430",
-    "edge": "#6c2d3a",
-    "dark": "#33141b",
-    "accent": "#d6b46a"
-   },
-   "thumb": "images/the-quiet-garden/thumb-110oe5z.webp",
-   "texture": {
-    "cover": 40,
-    "pages": 40
-   }
-  },
-  {
    "title": "Moe’s\nlittle world",
    "subtitle": "Illustrations",
-   "size": "auto",
-   "cover": "images/moe-s-little-world/cover-izj79o.webp",
+   "size": [
+    8.5,
+    8.5
+   ],
+   "cover": "",
    "pages": [
-    "images/moe-s-little-world/page-1e9v4sf.webp",
-    "images/moe-s-little-world/page-xxzam5.webp",
-    "images/moe-s-little-world/page-1ph3qtt.webp"
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
    ],
    "palette": {
     "spine": "#432e1d",
     "edge": "#523a24",
     "dark": "#261910",
     "accent": "#c9a45c"
-   },
-   "thumb": "images/moe-s-little-world/thumb-1kd6bjr.webp",
-   "texture": {
-    "cover": 40,
-    "pages": 40
+   }
+  },
+  {
+   "title": "The Quiet\nGarden",
+   "subtitle": "A picture book",
+   "size": [
+    8.5,
+    10
+   ],
+   "cover": "",
+   "pages": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "palette": {
+    "spine": "#5a2430",
+    "edge": "#6c2d3a",
+    "dark": "#33141b",
+    "accent": "#d6b46a"
    }
   },
   {
@@ -777,152 +736,74 @@ const SITE_DATA = {
     8.5,
     8.5
    ],
-   "cover": "images/night-market/cover-mp5q0t.webp",
+   "cover": "",
    "pages": [
-    "images/night-market/page-54fyql.webp",
-    "images/night-market/page-1bfltuw.webp",
-    "images/night-market/page-o9pvx6.webp",
-    "images/night-market/page-nfgr4o.webp",
-    "images/night-market/page-11ygkdd.webp",
-    "images/night-market/page-etwd1q.webp"
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
    ],
    "palette": {
-    "spine": "#7bb5ce",
-    "edge": "#91d5f2",
-    "dark": "#496b79",
-    "accent": "#e37ef7"
-   },
-   "texture": {
-    "cover": 40,
-    "pages": 40
-   },
-   "thumb": "images/night-market/thumb-1dluebv.webp"
+    "spine": "#233349",
+    "edge": "#2d4260",
+    "dark": "#141d2b",
+    "accent": "#cfae6b"
+   }
   }
  ],
  "gallery": [
   {
-   "t": "Grub final",
-   "src": "images/gallery/img-8f9xl3.webp",
-   "thumb": "images/gallery/thumb-xro1az.webp",
-   "r": 1.25,
-   "s": 2
+   "t": "Morning Fox",
+   "src": ""
   },
   {
-   "t": "1",
-   "src": "images/gallery/img-9s3wd3.webp",
-   "thumb": "images/gallery/thumb-ja7vrt.webp",
-   "r": 1,
-   "s": 2
+   "t": "Paper Boats",
+   "src": ""
   },
   {
-   "t": "2",
-   "src": "images/gallery/img-1d4idfm.webp",
-   "thumb": "images/gallery/thumb-67nzef.webp",
-   "r": 1,
-   "s": 2
+   "t": "Night Market",
+   "src": ""
   },
   {
-   "t": "3",
-   "src": "images/gallery/img-1psglts.webp",
-   "thumb": "images/gallery/thumb-11l1zqv.webp",
-   "r": 1,
-   "s": 2
+   "t": "Quiet Garden",
+   "src": ""
   },
   {
-   "t": "Vitiligo 1 colored",
-   "src": "images/gallery/img-5q5o18.webp",
-   "thumb": "images/gallery/thumb-1tg25gw.webp",
-   "r": 1,
-   "s": 2
+   "t": "Tall Tides",
+   "src": ""
   },
   {
-   "t": "Vitiligo 2 color",
-   "src": "images/gallery/img-oq0h56.webp",
-   "thumb": "images/gallery/thumb-1g4afu5.webp",
-   "r": 1,
-   "s": 2
+   "t": "Lantern Walk",
+   "src": ""
   },
   {
-   "t": "1",
-   "src": "images/gallery/img-y6kt3x.webp",
-   "thumb": "images/gallery/thumb-dje1c8.webp",
-   "r": 0.5,
-   "s": 2
+   "t": "Moth & Moon",
+   "src": ""
   },
   {
-   "t": "2",
-   "src": "images/gallery/img-4yssbz.webp",
-   "thumb": "images/gallery/thumb-1s6qzcl.webp",
-   "r": 0.5,
-   "s": 2
+   "t": "Rooftop Cats",
+   "src": ""
   },
   {
-   "t": "3",
-   "src": "images/gallery/img-xssoz3.webp",
-   "thumb": "images/gallery/thumb-1igm6dh.webp",
-   "r": 0.5,
-   "s": 2
+   "t": "Winter Train",
+   "src": ""
   },
   {
-   "t": "Haleem",
-   "src": "images/gallery/img-1brpvw7.webp",
-   "thumb": "images/gallery/thumb-qn2w06.webp",
-   "r": 1.2397
+   "t": "Seed Keeper",
+   "src": ""
   },
   {
-   "t": "Where;s mommy 4",
-   "src": "images/gallery/img-12gqydy.webp",
-   "thumb": "images/gallery/thumb-v8l9yo.webp",
-   "r": 1
+   "t": "Blue Hour",
+   "src": ""
   },
   {
-   "t": "Love Boat",
-   "src": "images/gallery/img-naqzpb.webp",
-   "thumb": "images/gallery/thumb-69noon.webp",
-   "r": 1
-  },
-  {
-   "t": "1",
-   "src": "images/gallery/img-1swnyuv.webp",
-   "thumb": "images/gallery/thumb-j4v08p.webp",
-   "r": 1.25,
-   "s": 2
-  },
-  {
-   "t": "2",
-   "src": "images/gallery/img-19o71i2.webp",
-   "thumb": "images/gallery/thumb-1wi79gr.webp",
-   "r": 1.25
-  },
-  {
-   "t": "3   4",
-   "src": "images/gallery/img-1gjy10h.webp",
-   "thumb": "images/gallery/thumb-v8oh0w.webp",
-   "r": 0.625
-  },
-  {
-   "t": "5   6",
-   "src": "images/gallery/img-e2r3xl.webp",
-   "thumb": "images/gallery/thumb-14mifcw.webp",
-   "r": 0.625
-  },
-  {
-   "t": "7",
-   "src": "images/gallery/img-rw7ddy.webp",
-   "thumb": "images/gallery/thumb-bfxaem.webp",
-   "r": 1.25
-  },
-  {
-   "t": "8",
-   "src": "images/gallery/img-1vhswew.webp",
-   "thumb": "images/gallery/thumb-1j5pxkz.webp",
-   "r": 1.25
-  },
-  {
-   "t": "9",
-   "src": "images/gallery/img-uvmeyg.webp",
-   "thumb": "images/gallery/thumb-16cdf59.webp",
-   "r": 1.25
+   "t": "A Little Adventure",
+   "src": ""
   }
  ]
 };
@@ -1312,7 +1193,7 @@ renderThumbs();
 loadBook(0);
 
 /* ================= SITE TEXT + GALLERY ================= */
-SITE_DATA.covers=SITE_DATA.covers||[];SITE_DATA.process=SITE_DATA.process||{title:'My process',stages:[]};
+SITE_DATA.covers=SITE_DATA.covers||[];SITE_DATA.notes=SITE_DATA.notes||{};SITE_DATA.process=SITE_DATA.process||{title:'My process',stages:[]};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IG_SVG='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
 function igURL(v){v=(v||'').trim();if(!v)return '';if(/^https?:\/\//i.test(v))return v;if(/instagram\.com/i.test(v))return 'https://'+v.replace(/^\/+/,'');return 'https://instagram.com/'+v.replace(/^@/,'')}
@@ -1334,7 +1215,9 @@ const lbx=$('lbx');let items=[],li=0,wallEls=[];
 let galKey='gallery';
 function setGal(k){galKey=k;document.querySelectorAll('#subtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===k));renderGallery()}
 document.querySelectorAll('#subtabs button').forEach(b=>b.onclick=()=>setGal(b.dataset.g));
+function renderNote(){const n=(SITE_DATA.notes||{})[galKey]||'',e=$('galNote');e.textContent=n;e.style.display=n?'':'none'}
 function renderGallery(){
+ renderNote();
  wallEls=(SITE_DATA[galKey]||[]).map((g,k)=>{
   const el=document.createElement(g.src?'a':'div');el.className='gi'+(g.src?'':' ph');
   if(g.src){const im=new Image();im.alt=g.t;im.loading='lazy';im.decoding='async';im.src=g.thumb||g.src;el.appendChild(im);el._full=g.src;if(g.r){el._r=g.r;el.style.aspectRatio=String(1/g.r)}}
@@ -1482,7 +1365,7 @@ function booksHTML(){
  <label>Inside pages <output id="edTpV">${tp}%</output></label><input type="range" id="edTp" min="0" max="200" step="5" value="${tp}">
  <div class="ed-h">Cover</div><div class="ed-drop" id="edCover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:'Drop the cover image here, or click'}</div>
  <div class="ed-row" style="margin-top:6px">${b.cover?'<button data-a="rmcover">Remove cover</button>':''}</div>
- ${b.cover?'<div style="font-size:12px;color:#666">The binding colours are picked from your cover automatically.</div>':`<div class="ed-row"><div><label>Leather</label><input type="color" id="edEdge" value="${pal.edge}"></div><div><label>Gold</label><input type="color" id="edAcc" value="${pal.accent}"></div></div>`}
+ <div style="font-size:12px;color:#666">${b.cover?'The binding colours are picked from your cover automatically.':'Add a cover image and the binding colours are picked from it automatically.'}</div>
  <div class="ed-h">Pages <small>drag to reorder · page 1 is inside the front cover</small></div>
  <div class="ed-grid" id="edPages">${b.pages.map(slotHTML).join('')}</div>
  ${b.pages.length%2===0?'<div class="ed-note">Tip: use an odd number of pages (9, 11…) so the last sheet has no blank side.</div>':''}
@@ -1493,6 +1376,7 @@ const SIZES=[1,2,3,4,6],SZL={1:'½×',2:'1×',3:'1½×',4:'2×',6:'3×'};
 const szHTML=g=>`<span class="sz"><button data-sz="-1" title="Make smaller">−</button><i>${SZL[g.s||2]||'1×'}</i><button data-sz="1" title="Make bigger">+</button></span>`;
 function galleryHTML(){
  return `<div class="seg"><button data-a="gk-gallery" class="${gk==='gallery'?'on':''}">Illustrations</button><button data-a="gk-covers" class="${gk==='covers'?'on':''}">Covers</button></div>
+ <label>Text shown on this page <span style="font-weight:400;color:#777">(centered above the images)</span></label><input type="text" id="edNote" value="${esc((D.notes||{})[gk]||'')}" placeholder="e.g. #TheImaginedBookCover2026" style="margin-bottom:10px">
  <div class="ed-drop" id="edGAdd">Drop images here to add them to <b>${gk==='gallery'?'Illustrations':'Covers'}</b> (several at once), or click</div>
  <div class="ed-row" style="margin-top:6px"><button data-a="gclean">Remove placeholder tiles</button></div>
  <div class="ed-h">${D[gk].length} images <small>drag to reorder · click one to replace it · − / + changes its size</small></div>
@@ -1563,6 +1447,7 @@ function bind(){
  }
  if(tab==='gallery'){
   dropZone($$('#edGAdd'),async f=>{const it=await toItems(f,2000,700);D[gk].push(...it.map(x=>({t:x.name,src:x.url,thumb:x.thumb,r:x.r})));saveSoon();renderGallery();renderPanel()},true);
+  $$('#edNote').oninput=e=>{D.notes=D.notes||{};D.notes[gk]=e.target.value;saveSoon();renderNote()};
   const G=()=>D[gk],upd=()=>{saveSoon();renderGallery();renderPanel()};
   const box=$$('#edGal');
   box.querySelectorAll('[data-sz]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const k=+btn.closest('.ed-slot').dataset.k,it=D[gk][k];let i=SIZES.indexOf(it.s||2);i=Math.max(0,Math.min(SIZES.length-1,i+(+btn.dataset.sz)));it.s=SIZES[i];saveSoon();renderGallery();renderPanel()});
@@ -1602,7 +1487,7 @@ function action(a){
  else if(a==='gk-gallery'||a==='gk-covers'){gk=a.slice(3);setGal(gk);const pb=document.querySelector('#tabs button[data-p="portfolio"]');if(pb)pb.click();renderPanel()}
  else if(a==='addstage'){(D.process.stages=D.process.stages||[]).push({title:'New stage',text:'',image:''});saveSoon();renderText();renderPanel()}
  else if(a==='gclean'){D[gk]=D[gk].filter(g=>g.src);saveSoon();renderGallery();renderPanel()}
- else if(a==='restore'){['books','gallery','covers','logo','logoImage','logoMode','logoHeight','instagram','about','aboutImage','contact','process'].forEach(k=>{if(draft.data[k]!==undefined)D[k]=draft.data[k]});D.covers=D.covers||[];draft=null;sel=0;fullRefresh();renderPanel();status('Draft restored.')}
+ else if(a==='restore'){['books','gallery','covers','logo','logoImage','logoMode','logoHeight','instagram','notes','about','aboutImage','contact','process'].forEach(k=>{if(draft.data[k]!==undefined)D[k]=draft.data[k]});D.covers=D.covers||[];draft=null;sel=0;fullRefresh();renderPanel();status('Draft restored.')}
  else if(a==='discard'){draft=null;DB.del('draft').catch(()=>{});renderPanel()}
 }
 /* ---------- download (zip of index.html + images) ---------- */
