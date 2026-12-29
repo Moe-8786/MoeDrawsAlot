@@ -645,80 +645,129 @@ document.body.classList.add('rips-enabled','adaptive-tint-enabled');
    pages : page 1 = inside the front cover, 2 = first right-hand page, 3 = back of that sheet, and so on (odd number is best) */
 /*DATA:START*/
 const SITE_DATA = {
- "logo": "MOE.",
- "aboutImage": "",
+ "logo": "MoeDrawsAlot",
+ "aboutImage": "images/site/about-1l919c.webp",
  "logoImage": "",
  "logoMode": "text",
- "logoHeight": 28,
- "instagram": "",
+ "logoHeight": 80,
+ "instagram": "https://www.instagram.com/moedrawsalot/",
  "process": {
   "title": "My process",
   "stages": [
-   {"title": "Idea & research", "text": "Every book starts with a story. I gather references, read the text and find the feeling I want each page to have.", "image": ""},
-   {"title": "Sketches", "text": "Rough thumbnails and character studies to plan the composition, pacing and page turns.", "image": ""},
-   {"title": "Line & colour", "text": "I refine the drawings, build the colour palette and paint the final illustrations.", "image": ""},
-   {"title": "Final art", "text": "Finishing touches, texture and print-ready files delivered for layout.", "image": ""}
+   {
+    "title": "Idea & research",
+    "text": "Every book starts with a story. I gather references, read the text and find the feeling I want each page to have.",
+    "image": "images/process/stage-731qdd.webp"
+   },
+   {
+    "title": "Sketches",
+    "text": "Rough thumbnails and character studies to plan the composition, pacing and page turns.",
+    "image": "images/process/stage-12vc26u.webp"
+   },
+   {
+    "title": "Line & colour",
+    "text": "I refine the drawings, build the colour palette and paint the final illustrations.",
+    "image": "images/process/stage-kyrt7v.webp"
+   },
+   {
+    "title": "Final art",
+    "text": "Finishing touches, texture and print-ready files delivered for layout.",
+    "image": "images/process/stage-1e0enso.webp"
+   }
   ]
  },
- "covers": [{"t": "Little World", "src": ""}, {"t": "Quiet Garden", "src": ""}, {"t": "Night Market", "src": ""}, {"t": "Paper Boats", "src": ""}, {"t": "Lantern Walk", "src": ""}, {"t": "Seed Keeper", "src": ""}],
- 
+ "covers": [
+  {
+   "t": "Three eggs cover",
+   "src": "images/covers/img-ntk7tt.webp",
+   "thumb": "images/covers/thumb-1a4l0dz.webp",
+   "r": 1.25
+  },
+  {
+   "t": "Imagined book zover",
+   "src": "images/covers/img-1i1l04e.webp",
+   "thumb": "images/covers/thumb-1y95k5k.webp",
+   "r": 1.25
+  },
+  {
+   "t": "New Shoes",
+   "src": "images/covers/img-9gl57o.webp",
+   "thumb": "images/covers/thumb-o7fqbv.webp",
+   "r": 1.25
+  },
+  {
+   "t": "Ted",
+   "src": "images/covers/img-dyf4op.webp",
+   "thumb": "images/covers/thumb-beoube.webp",
+   "r": 1.25
+  },
+  {
+   "t": "Grub final",
+   "src": "images/gallery/img-8f9xl3.webp",
+   "thumb": "images/gallery/thumb-xro1az.webp",
+   "r": 1.25
+  },
+  {
+   "t": "Nervous Nelly",
+   "src": "images/covers/img-yadnm7.webp",
+   "thumb": "images/covers/thumb-1ksaeie.webp",
+   "r": 1
+  }
+ ],
  "about": "I’m Moe, a children’s book illustrator from Egypt, creating colorful characters, expressive scenes and imaginative worlds for young readers.",
  "contact": {
   "text": "Have a story in mind?",
   "image": "",
-  "email": "hello@example.com"
+  "email": "moemail.8786@gmail.com"
  },
  "books": [
   {
-   "title": "Moe’s\nlittle world",
-   "subtitle": "Illustrations",
-   "size": [
-    8.5,
-    8.5
-   ],
-   "cover": "",
-   "pages": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
-   "palette": {
-    "spine": "#432e1d",
-    "edge": "#523a24",
-    "dark": "#261910",
-    "accent": "#c9a45c"
-   }
-  },
-  {
    "title": "The Quiet\nGarden",
    "subtitle": "A picture book",
-   "size": [
-    8.5,
-    10
-   ],
-   "cover": "",
+   "size": "auto",
+   "cover": "images/the-quiet-garden/cover-10yvxsf.webp",
    "pages": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "images/the-quiet-garden/page-lsr9es.webp",
+    "images/the-quiet-garden/page-1rjvkf1.webp",
+    "images/the-quiet-garden/page-v9siuy.webp",
+    "images/the-quiet-garden/page-wozy4v.webp",
+    "images/the-quiet-garden/page-d35fke.webp",
+    "images/the-quiet-garden/page-1n55izm.webp",
+    "images/the-quiet-garden/page-we9vwe.webp",
+    "images/the-quiet-garden/page-1xx6nl0.webp"
    ],
    "palette": {
     "spine": "#5a2430",
     "edge": "#6c2d3a",
     "dark": "#33141b",
     "accent": "#d6b46a"
+   },
+   "thumb": "images/the-quiet-garden/thumb-110oe5z.webp",
+   "texture": {
+    "cover": 40,
+    "pages": 40
+   }
+  },
+  {
+   "title": "Moe’s\nlittle world",
+   "subtitle": "Illustrations",
+   "size": "auto",
+   "cover": "images/moe-s-little-world/cover-izj79o.webp",
+   "pages": [
+    "images/moe-s-little-world/page-1e9v4sf.webp",
+    "images/moe-s-little-world/page-xxzam5.webp",
+    "images/moe-s-little-world/page-1ph3qtt.webp"
+   ],
+   "palette": {
+    "spine": "#432e1d",
+    "edge": "#523a24",
+    "dark": "#261910",
+    "accent": "#c9a45c"
+   },
+   "thumb": "images/moe-s-little-world/thumb-1kd6bjr.webp",
+   "texture": {
+    "cover": 40,
+    "pages": 40
    }
   },
   {
@@ -728,74 +777,152 @@ const SITE_DATA = {
     8.5,
     8.5
    ],
-   "cover": "",
+   "cover": "images/night-market/cover-mp5q0t.webp",
    "pages": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "images/night-market/page-54fyql.webp",
+    "images/night-market/page-1bfltuw.webp",
+    "images/night-market/page-o9pvx6.webp",
+    "images/night-market/page-nfgr4o.webp",
+    "images/night-market/page-11ygkdd.webp",
+    "images/night-market/page-etwd1q.webp"
    ],
    "palette": {
-    "spine": "#233349",
-    "edge": "#2d4260",
-    "dark": "#141d2b",
-    "accent": "#cfae6b"
-   }
+    "spine": "#7bb5ce",
+    "edge": "#91d5f2",
+    "dark": "#496b79",
+    "accent": "#e37ef7"
+   },
+   "texture": {
+    "cover": 40,
+    "pages": 40
+   },
+   "thumb": "images/night-market/thumb-1dluebv.webp"
   }
  ],
  "gallery": [
   {
-   "t": "Morning Fox",
-   "src": ""
+   "t": "Grub final",
+   "src": "images/gallery/img-8f9xl3.webp",
+   "thumb": "images/gallery/thumb-xro1az.webp",
+   "r": 1.25,
+   "s": 2
   },
   {
-   "t": "Paper Boats",
-   "src": ""
+   "t": "1",
+   "src": "images/gallery/img-9s3wd3.webp",
+   "thumb": "images/gallery/thumb-ja7vrt.webp",
+   "r": 1,
+   "s": 2
   },
   {
-   "t": "Night Market",
-   "src": ""
+   "t": "2",
+   "src": "images/gallery/img-1d4idfm.webp",
+   "thumb": "images/gallery/thumb-67nzef.webp",
+   "r": 1,
+   "s": 2
   },
   {
-   "t": "Quiet Garden",
-   "src": ""
+   "t": "3",
+   "src": "images/gallery/img-1psglts.webp",
+   "thumb": "images/gallery/thumb-11l1zqv.webp",
+   "r": 1,
+   "s": 2
   },
   {
-   "t": "Tall Tides",
-   "src": ""
+   "t": "Vitiligo 1 colored",
+   "src": "images/gallery/img-5q5o18.webp",
+   "thumb": "images/gallery/thumb-1tg25gw.webp",
+   "r": 1,
+   "s": 2
   },
   {
-   "t": "Lantern Walk",
-   "src": ""
+   "t": "Vitiligo 2 color",
+   "src": "images/gallery/img-oq0h56.webp",
+   "thumb": "images/gallery/thumb-1g4afu5.webp",
+   "r": 1,
+   "s": 2
   },
   {
-   "t": "Moth & Moon",
-   "src": ""
+   "t": "1",
+   "src": "images/gallery/img-y6kt3x.webp",
+   "thumb": "images/gallery/thumb-dje1c8.webp",
+   "r": 0.5,
+   "s": 2
   },
   {
-   "t": "Rooftop Cats",
-   "src": ""
+   "t": "2",
+   "src": "images/gallery/img-4yssbz.webp",
+   "thumb": "images/gallery/thumb-1s6qzcl.webp",
+   "r": 0.5,
+   "s": 2
   },
   {
-   "t": "Winter Train",
-   "src": ""
+   "t": "3",
+   "src": "images/gallery/img-xssoz3.webp",
+   "thumb": "images/gallery/thumb-1igm6dh.webp",
+   "r": 0.5,
+   "s": 2
   },
   {
-   "t": "Seed Keeper",
-   "src": ""
+   "t": "Haleem",
+   "src": "images/gallery/img-1brpvw7.webp",
+   "thumb": "images/gallery/thumb-qn2w06.webp",
+   "r": 1.2397
   },
   {
-   "t": "Blue Hour",
-   "src": ""
+   "t": "Where;s mommy 4",
+   "src": "images/gallery/img-12gqydy.webp",
+   "thumb": "images/gallery/thumb-v8l9yo.webp",
+   "r": 1
   },
   {
-   "t": "A Little Adventure",
-   "src": ""
+   "t": "Love Boat",
+   "src": "images/gallery/img-naqzpb.webp",
+   "thumb": "images/gallery/thumb-69noon.webp",
+   "r": 1
+  },
+  {
+   "t": "1",
+   "src": "images/gallery/img-1swnyuv.webp",
+   "thumb": "images/gallery/thumb-j4v08p.webp",
+   "r": 1.25,
+   "s": 2
+  },
+  {
+   "t": "2",
+   "src": "images/gallery/img-19o71i2.webp",
+   "thumb": "images/gallery/thumb-1wi79gr.webp",
+   "r": 1.25
+  },
+  {
+   "t": "3   4",
+   "src": "images/gallery/img-1gjy10h.webp",
+   "thumb": "images/gallery/thumb-v8oh0w.webp",
+   "r": 0.625
+  },
+  {
+   "t": "5   6",
+   "src": "images/gallery/img-e2r3xl.webp",
+   "thumb": "images/gallery/thumb-14mifcw.webp",
+   "r": 0.625
+  },
+  {
+   "t": "7",
+   "src": "images/gallery/img-rw7ddy.webp",
+   "thumb": "images/gallery/thumb-bfxaem.webp",
+   "r": 1.25
+  },
+  {
+   "t": "8",
+   "src": "images/gallery/img-1vhswew.webp",
+   "thumb": "images/gallery/thumb-1j5pxkz.webp",
+   "r": 1.25
+  },
+  {
+   "t": "9",
+   "src": "images/gallery/img-uvmeyg.webp",
+   "thumb": "images/gallery/thumb-16cdf59.webp",
+   "r": 1.25
   }
  ]
 };
