@@ -456,6 +456,9 @@
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:22px}
 .hero.fs .thumbs{display:none}
+.hero,.hero *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.hero ::selection{background:transparent}
+.leaf img,.cover-image-full,.thumb img{pointer-events:none;-webkit-user-drag:none}
 .text{white-space:pre-line}
 .logo img{height:var(--lh,28px);width:auto;display:block}
 .tab-ig{color:#000;display:flex;align-items:center;padding:6px 8px;order:99}
@@ -495,7 +498,7 @@
 .book-ground-shadow{display:block!important;left:2%!important;right:2%!important;bottom:-2.5%!important;height:7%!important;background:radial-gradient(ellipse at center,rgba(0,0,0,.26),transparent 68%)!important;filter:blur(10px);opacity:1!important;border-radius:50%}
 .book-stage.is-closed .book-ground-shadow{left:26%!important;right:26%!important}
 .cover-front-face,.board-r{box-shadow:0 14px 26px -12px rgba(0,0,0,.3)!important}
-@media(max-width:700px){#stage.hero{--pt:150px}.thumbs{top:calc(68px + env(safe-area-inset-top,0px));max-width:calc(100% - 20px)}.thumb{height:50px}.logo img{max-height:36px}}
+@media(max-width:700px){#stage.hero{--pt:150px;--h:min(calc(100svh - 230px),calc(92vw / (2 * var(--a))),640px)}.thumbs{top:calc(68px + env(safe-area-inset-top,0px));max-width:calc(100% - 20px)}.thumb{height:50px}.logo img{max-height:36px}}
 
 .paper-stack-left,.paper-stack-right{display:none!important}
 .book-stage.is-closed .paper-stack-right{opacity:0}
@@ -505,7 +508,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:hidden}
 button{font:inherit;cursor:pointer}
-.hero{--a:1;--pt:96px;--h:min(calc(100svh - 230px),calc(92vw / (2 * var(--a))),640px);height:calc(var(--h) + var(--pt) + 62px);padding:var(--pt) 0 62px;position:relative;display:grid;place-items:center;background:#fff;touch-action:pan-y}
+.hero{--a:1;--pt:96px;--h:max(300px,min(calc(100svh - 400px),calc(92vw / (2 * var(--a))),640px));height:calc(var(--h) + var(--pt) + 62px);padding:var(--pt) 0 62px;position:relative;display:grid;place-items:center;background:#fff;touch-action:pan-y}
 .logo{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:24px;z-index:80;display:flex;align-items:center;gap:10px;color:#000;font-weight:800;letter-spacing:-.06em;font-size:1.3rem;text-decoration:none}
 .tools{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:80;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .4s}
 .hero.open .tools{opacity:1;pointer-events:auto}
@@ -998,31 +1001,35 @@ let currentLeaf=0,leafElements=[],zSwapTimer=null;
 const ICON_KEYS=Object.keys(ICONS);
 
 function setStack(el,n,side){}
-function updateBookTransforms(delayZSwap=false){
+let flyZ=50;
+const restZ=i=>i<currentLeaf?(10+i):(10+(totalLeaves-i));
+function settleLater(leaf,i){
+ leaf._fly=true;clearTimeout(leaf._t);
+ leaf._t=setTimeout(()=>{leaf._fly=false;leaf.style.zIndex=restZ(i);if(!leafElements.some(l=>l._fly))flyZ=50},1000);
+}
+function updateBookTransforms(){
  const isClosed=currentLeaf===0;
  bookStage.classList.toggle('is-closed',isClosed);
  stage.classList.toggle('open',!isClosed);
  leafElements.forEach((leaf,i)=>{
   leaf.style.transform=`rotateY(${i<currentLeaf?-180:0}deg)`;
-  leaf.querySelector('.front-shade').style.opacity='0';
-  leaf.querySelector('.back-shade').style.opacity='0';
+  if(!leaf._fly){leaf.style.zIndex=restZ(i);leaf.querySelector('.front-shade').style.opacity='0';leaf.querySelector('.back-shade').style.opacity='0'}
  });
- const applyRestZ=()=>leafElements.forEach((leaf,i)=>{leaf.style.zIndex=i<currentLeaf?(10+i):(10+(totalLeaves-i))});
- if(zSwapTimer)clearTimeout(zSwapTimer);
- delayZSwap?(zSwapTimer=setTimeout(applyRestZ,500)):applyRestZ();
  prevBtn.disabled=currentLeaf===0;nextBtn.disabled=currentLeaf===totalLeaves;
- const flipped=Math.max(0,currentLeaf-1);
- setStack(document.querySelector('.paper-stack-left'),flipped,'left');
- setStack(document.querySelector('.paper-stack-right'),sheets-flipped,'right');
 }
-        function sweepShade(leaf, dir) {
-            const el = leaf.querySelector(dir === 'next' ? '.front-shade' : '.back-shade');
-            el.style.opacity = '1';
-            setTimeout(() => { el.style.opacity = '0'; }, 480);
-        }
-function goNext(){if(currentLeaf>=totalLeaves)return;const l=leafElements[currentLeaf];l.style.zIndex=44;sweepShade(l,'next');currentLeaf++;updateBookTransforms(true)}
-function goPrev(){if(currentLeaf<=0)return;currentLeaf--;const l=leafElements[currentLeaf];l.style.zIndex=44;sweepShade(l,'prev');updateBookTransforms(true)}
-        function renderFaceContent(page) {
+function sweepShade(leaf,dir){
+ const el=leaf.querySelector(dir==='next'?'.front-shade':'.back-shade');
+ el.style.opacity='1';clearTimeout(el._t);el._t=setTimeout(()=>{el.style.opacity='0'},420);
+}
+/* a turning page always goes on top of every page that is still moving, so fast flipping never stacks them wrongly */
+function flyLeaf(leaf,i,dir){leaf.style.zIndex=++flyZ;settleLater(leaf,i);if(dir)sweepShade(leaf,dir)}
+function goNext(){if(currentLeaf>=totalLeaves)return;const i=currentLeaf;currentLeaf++;updateBookTransforms();flyLeaf(leafElements[i],i,'next')}
+function goPrev(){if(currentLeaf<=0)return;currentLeaf--;const i=currentLeaf;updateBookTransforms();flyLeaf(leafElements[i],i,'prev')}
+function closeBook(){
+ if(currentLeaf===0)return;currentLeaf=0;updateBookTransforms();
+ leafElements.forEach((l,i)=>{l.style.zIndex=60+(totalLeaves-i);settleLater(l,i)});
+}
+function renderFaceContent(page) {
             if (!page) return '';
             if (page.imageSrc) {
                 return `<img src="${page.imageSrc}" alt="${page.label}" class="user-page-img relative z-10" />`;
@@ -1092,7 +1099,8 @@ const rotated=()=>stage.classList.contains('fs')&&matchMedia('(orientation:portr
             if (Math.abs(deltaX) > 6) {
                 didDrag = true;
                 activeDragLeaf.classList.add('dragging');
-                activeDragLeaf.style.zIndex = 44;
+                activeDragLeaf._fly = true;
+                activeDragLeaf.style.zIndex = 99;
             }
             if (!didDrag) return;
 
@@ -1122,7 +1130,7 @@ const rotated=()=>stage.classList.contains('fs')&&matchMedia('(orientation:portr
                 const deltaX = x - startX;
                 if (dragDir === 'next' && deltaX < -55) goNext();
                 else if (dragDir === 'prev' && deltaX > 55) goPrev();
-                else updateBookTransforms();
+                else { const l = activeDragLeaf; updateBookTransforms(); flyLeaf(l, leafElements.indexOf(l)); }
             }
             setTimeout(() => { didDrag = false; }, 40);
             activeDragLeaf = null;
@@ -1136,7 +1144,7 @@ const rotated=()=>stage.classList.contains('fs')&&matchMedia('(orientation:portr
         window.addEventListener('touchmove', pointerMove, { passive: true });
         window.addEventListener('touchend', pointerUp);
 prevBtn.addEventListener('click',goPrev);nextBtn.addEventListener('click',goNext);
-$('close').addEventListener('click',()=>{currentLeaf=0;updateBookTransforms()});
+$('close').addEventListener('click',closeBook);
 window.addEventListener('keydown',e=>{if(document.querySelector('.lbx.on'))return;if(e.key==='ArrowRight')goNext();if(e.key==='ArrowLeft')goPrev()});
 let sx=0,sy=0;
 bookStage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -1168,7 +1176,7 @@ async function loadBook(i,keep){
  currentBook=i;
  window.__edSync&&window.__edSync(i);
  document.querySelectorAll('.thumb').forEach(t=>t.setAttribute('aria-current',+t.dataset.i===i));
- if(currentLeaf>0&&!keep){currentLeaf=0;updateBookTransforms(true);await sleep(900)}
+ if(currentLeaf>0&&!keep){closeBook();await sleep(1000)}
  if(token!==loadToken)return;
  if(!keep)wrap.style.opacity=0;
  const [a]=await Promise.all([getAspect(SITE_DATA.books[i]),sleep(keep?0:250)]);
